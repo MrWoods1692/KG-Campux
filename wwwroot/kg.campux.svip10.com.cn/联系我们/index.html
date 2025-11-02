@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../js/tailwind.min.js"></script>
+    <!-- 本地Tailwind CSS -->
+    <link href="../css/tailwind.min.css" rel="stylesheet">
+    <!-- 本地Font Awesome -->
+    <link href="../css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        neutral: '#F5F7FA',
+                        dark: '#1D2129'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-2;
+            }
+            .btn-effect {
+                @apply transition-all duration-300 hover:shadow-md active:scale-95 transform;
+            }
+            .bg-gradient {
+                background: linear-gradient(135deg, #f5f7fa 0%, #e4eaf1 100%);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gradient min-h-screen flex flex-col text-dark">
+    <!-- 导航栏 -->
+    <header class="bg-white/80 backdrop-blur-sm shadow-sm sticky top-0 z-10 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- 返回按钮 -->
+            <a href="../关于/" class="flex items-center text-primary btn-effect px-3 py-2 rounded-md">
+                <i class="fa fa-arrow-left mr-2"></i>
+                <span>返回</span>
+            </a>
+            
+            <h1 class="text-xl md:text-2xl font-bold text-primary hidden md:block">联系我们</h1>
+        </div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="flex-grow container mx-auto px-4 py-12 md:py-24">
+        <div class="max-w-4xl mx-auto">
+            <!-- 页面标题 -->
+            <div class="text-center mb-16">
+                <div class="inline-block p-3 bg-primary/10 rounded-full mb-6">
+                    <i class="fa fa-comments text-3xl text-primary"></i>
+                </div>
+                <h2 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4 tracking-tight">随时与我们取得联系</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">
+                    无论您有任何问题、建议或合作意向，都可以通过以下方式联系我们，我们会尽快回复您
+                </p>
+            </div>
+            
+            <!-- 联系卡片容器 -->
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- QQ群卡片 -->
+                <div class="bg-white rounded-2xl shadow-md p-8 card-hover border border-gray-100 relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-primary/5 rounded-full"></div>
+                    <div class="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6 relative z-10">
+                        <i class="fa fa-qq text-3xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 relative z-10">QQ交流群</h3>
+                    <p class="text-gray-600 mb-6 relative z-10">加入我们的QQ群，与其他用户交流经验，获取最新资讯和技术支持</p>
+                    
+                    <div class="space-y-5 relative z-10">
+                        <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                            <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-users text-primary"></i>
+                            </div>
+                            <span class="text-lg">群号:  863977449</span>
+                        </div>
+                        
+                        <a href="https://qm.qq.com/q/jO0waCDDvW" target="_blank" class="block w-full text-center bg-primary text-white py-4 rounded-xl font-medium btn-effect text-lg">
+                            <i class="fa fa-link mr-2"></i>加入QQ群
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 邮箱联系卡片 -->
+                <div class="bg-white rounded-2xl shadow-md p-8 card-hover border border-gray-100 relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-24 h-24 bg-secondary/5 rounded-full"></div>
+                    <div class="w-16 h-16 bg-secondary/10 rounded-full flex items-center justify-center mb-6 relative z-10">
+                        <i class="fa fa-envelope text-3xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4 relative z-10">邮件联系</h3>
+                    <p class="text-gray-600 mb-6 relative z-10">发送邮件给作者，提出您的问题或建议，我们会在336小时内回复</p>
+                    
+                    <div class="space-y-5 relative z-10">
+                        <div class="flex items-center p-4 bg-gray-50 rounded-xl">
+                            <div class="w-10 h-10 bg-secondary/10 rounded-full flex items-center justify-center mr-4">
+                                <i class="fa fa-at text-secondary"></i>
+                            </div>
+                            <span class="text-lg">1692138502@qq.com</span>
+                        </div>
+                        
+                        <a href="mailto:1692138502@qq.com" class="block w-full text-center bg-secondary text-white py-4 rounded-xl font-medium btn-effect text-lg">
+                            <i class="fa fa-paper-plane mr-2"></i>发送邮件
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 装饰元素 -->
+            <div class="hidden lg:block absolute -bottom-20 -left-20 w-64 h-64 bg-primary/5 rounded-full"></div>
+            <div class="hidden lg:block absolute -top-20 -right-20 w-64 h-64 bg-secondary/5 rounded-full"></div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            // 添加页面载入动画
+            document.body.classList.add('opacity-100');
+            document.body.classList.remove('opacity-0');
+            
+            // 导航栏滚动效果
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    header.classList.add('shadow');
+                    header.classList.remove('shadow-sm');
+                } else {
+                    header.classList.remove('shadow');
+                    header.classList.add('shadow-sm');
+                }
+            });
+            
+            // 为联系卡片添加进入动画
+            const cards = document.querySelectorAll('.card-hover');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            cards.forEach(card => {
+                card.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700');
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
+    

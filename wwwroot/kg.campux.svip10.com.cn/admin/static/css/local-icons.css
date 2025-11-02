@@ -1,0 +1,144 @@
+/* 本地图标字体替代方案 */
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+    font-style: normal;
+    line-height: 1;
+}
+
+/* 简单图标使用CSS绘制 */
+.icon-shield::before { content: '🛡️'; }
+.icon-envelope::before { content: '✉️'; }
+.icon-lock::before { content: '🔒'; }
+.icon-sign-in::before { content: '🔑'; }
+.icon-info::before { content: 'ℹ️'; }
+.icon-server::before { content: '🖥️'; }
+.icon-globe::before { content: '🌐'; }
+.icon-php::before { content: '🐘'; }
+.icon-database::before { content: '🗄️'; }
+.icon-file::before { content: '📝'; }
+.icon-warning::before { content: '⚠️'; }
+.icon-redo::before { content: '🔄'; }
+.icon-sync::before { content: '🔄'; }
+.icon-play::before { content: '▶️'; }
+.icon-stop::before { content: '⏹️'; }
+.icon-power::before { content: '⏻'; }
+.icon-sign-out::before { content: '🚪'; }
+.icon-circle::before { content: '●'; }
+.icon-check::before { content: '✅'; }
+.icon-error::before { content: '❌'; }
+.icon-back::before { content: '←'; }
+.icon-home::before { content: '🏠'; }
+.icon-chart::before { content: '📊'; }
+.icon-cpu::before { content: '⚡'; }
+.icon-memory::before { content: '💾'; }
+.icon-disk::before { content: '💿'; }
+.icon-network::before { content: '📡'; }
+
+/* 动画 */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 基础样式 */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --primary-light: #a5b4fc;
+    --secondary: #10b981;
+    --secondary-dark: #059669;
+    --danger: #ef4444;
+    --danger-dark: #dc2626;
+    --warning: #f59e0b;
+    --warning-dark: #d97706;
+    --info: #06b6d4;
+    --info-dark: #0891b2;
+    --dark: #1e293b;
+    --dark-light: #334155;
+    --darker: #0f172a;
+    --light: #f8fafc;
+    --lighter: #ffffff;
+    --gray: #64748b;
+    --gray-light: #e2e8f0;
+    --gray-dark: #475569;
+    --success-bg: #dcfce7;
+    --success-text: #166534;
+    --error-bg: #fee2e2;
+    --error-text: #991b1b;
+    --warning-bg: #fef3c7;
+    --warning-text: #92400e;
+    --card-bg: rgba(30, 41, 59, 0.8);
+    --card-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.6;
+}
+
+.btn-back {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--gray);
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--light);
+    transform: translateX(-2px);
+}
+
+/* 加载动画 */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* 渐变文字 */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* 卡片悬停效果 */
+.card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}

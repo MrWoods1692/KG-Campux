@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../../js/tailwind.min.js"></script>
+    <!-- 本地Tailwind CSS -->
+    <link href="../../css/tailwind.min.css" rel="stylesheet">
+    <!-- 本地Font Awesome -->
+    <link href="../../css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#64748b',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        accent: '#eff6ff'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Consolas', 'Monaco', 'monospace', 'SimSun']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .transition-custom {
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+            .card-hover {
+                @apply hover:shadow-lg hover:-translate-y-1 transition-all duration-300;
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+
+    <!-- 引入等宽字体 -->
+    <link href="../../fonts/static/JetBrainsMono-Regular.ttf" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 text-gray-800 min-h-screen flex flex-col">
+    <!-- 导航栏 -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-10 transition-custom">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- 返回父目录 -->
+            <a href="../" class="flex items-center gap-2 text-primary hover:text-primary/80 transition-custom font-medium group">
+                <i class="fa fa-arrow-left transition-transform group-hover:-translate-x-1" aria-hidden="true"></i>
+                <span>返回</span>
+            </a>
+            
+            <!-- 语言切换 -->
+            <div class="flex items-center gap-2">
+                <button id="en-btn" class="px-3 py-1.5 rounded-md bg-primary text-white text-sm font-medium transition-custom">English</button>
+                <button id="zh-btn" class="px-3 py-1.5 rounded-md bg-gray-200 text-gray-700 text-sm font-medium hover:bg-gray-300 transition-custom">中文</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="flex-grow container mx-auto px-4 py-10 md:py-16 lg:py-20 max-w-3xl">
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden card-hover">
+            <!-- 卡片头部 -->
+            <div class="bg-gradient-to-r from-primary to-blue-700 p-6 md:p-8">
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 license-title-en fade-in">MIT License</h1>
+                <h1 class="text-3xl md:text-4xl font-bold text-white mb-2 license-title-zh fade-in hidden">MIT许可证</h1>
+                <p class="text-blue-100 opacity-90 license-subtitle-en fade-in">Open Source Software License</p>
+                <p class="text-blue-100 opacity-90 license-subtitle-zh fade-in hidden">开源软件许可协议</p>
+            </div>
+            
+            <!-- 协议内容 -->
+            <div class="p-6 md:p-8 lg:p-10 space-y-6 text-gray-700 leading-relaxed font-mono text-sm md:text-base">
+                <!-- GitHub链接 -->
+                <div class="p-4 bg-accent rounded-lg border border-blue-100 mb-8 relative group">
+                    <p class="text-sm text-gray-500 mb-2 license-repo-en">Project Repository:</p>
+                    <p class="text-sm text-gray-500 mb-2 license-repo-zh hidden">项目仓库:</p>
+                    <div class="flex items-center gap-2">
+                        <i class="fa fa-github text-gray-600" aria-hidden="true"></i>
+                        <span id="github-link" class="text-primary break-all cursor-pointer hover:underline focus:outline-none focus:ring-2 focus:ring-primary/30 px-1 rounded transition-custom select-all">
+                           https://github.com/MrWoods1692/KG-Campux/
+                        </span>
+                        <button id="copy-btn" class="ml-2 p-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded-md transition-custom opacity-0 group-hover:opacity-100">
+                            <i class="fa fa-copy" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <!-- 复制提示 -->
+                    <div id="copy-toast" class="absolute top-0 right-0 bg-green-500 text-white text-xs px-3 py-1 rounded-bl-md rounded-tr-md opacity-0 transition-custom pointer-events-none">
+                        Copied!
+                    </div>
+                </div>
+                
+                <!-- 英文协议内容 -->
+                <div class="license-content-en space-y-6 fade-in">
+                    <p class="text-balance">Copyright (c) 2025 Mr.C.Woods</p>
+                    
+                    <p>Permission is hereby granted, free of charge, to any person obtaining a copy
+                    of this software and associated documentation files (the "Software"), to deal
+                    in the Software without restriction, including without limitation the rights
+                    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+                    copies of the Software, and to permit persons to whom the Software is
+                    furnished to do so, subject to the following conditions:</p>
+                    
+                    <p>The above copyright notice and this permission notice shall be included in all
+                    copies or substantial portions of the Software.</p>
+                    
+                    <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+                    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+                    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+                    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+                    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+                    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+                    SOFTWARE.</p>
+                </div>
+                
+                <!-- 中文协议内容 -->
+                <div class="license-content-zh space-y-6 fade-in hidden">
+                    <p class="text-balance">版权所有 (c) 2025 陈森林</p>
+                    
+                    <p>特此授予任何获得本软件及相关文档文件（以下简称"软件"）副本的人免费使用许可，
+                    允许其不受限制地处理本软件，包括但不限于使用、复制、修改、合并、出版、发行、再许可
+                    和/或销售软件副本的权利，并允许向其提供软件的人这样做，但须遵守以下条件：</p>
+                    
+                    <p>上述版权声明和本许可声明应包含在软件的所有副本或主要部分中。</p>
+                    
+                    <p>本软件按"原样"提供，不提供任何形式的保证，无论是明示的还是暗示的，
+                    包括但不限于适销性、特定用途适用性和非侵权性的保证。在任何情况下，作者或版权持有人
+                    均不对任何索赔、损害或其他责任承担责任，无论是在合同诉讼、侵权行为或其他方面，
+                    由软件或软件的使用或其他交易引起、产生或与之相关。</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-4', 'shadow-sm');
+            } else {
+                header.classList.add('py-4', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href'))?.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // GitHub链接复制功能
+        const githubLink = document.getElementById('github-link');
+        const copyBtn = document.getElementById('copy-btn');
+        const copyToast = document.getElementById('copy-toast');
+        
+        function copyLink() {
+            navigator.clipboard.writeText(githubLink.textContent)
+                .then(() => {
+                    // 显示复制成功提示
+                    copyToast.classList.add('opacity-100');
+                    copyToast.textContent = document.getElementById('en-btn').classList.contains('bg-primary') ? 'Copied!' : '已复制!';
+                    
+                    setTimeout(() => {
+                        copyToast.classList.remove('opacity-100');
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('无法复制链接: ', err);
+                });
+        }
+        
+        githubLink.addEventListener('click', copyLink);
+        copyBtn.addEventListener('click', copyLink);
+
+        // 中英文切换功能
+        const enBtn = document.getElementById('en-btn');
+        const zhBtn = document.getElementById('zh-btn');
+        
+        function switchToEnglish() {
+            // 更新按钮状态
+            enBtn.classList.add('bg-primary', 'text-white');
+            enBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            zhBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            zhBtn.classList.remove('bg-primary', 'text-white');
+            
+            // 显示英文内容，隐藏中文内容
+            document.querySelectorAll('.license-title-en, .license-subtitle-en, .license-content-en, .license-repo-en').forEach(el => {
+                el.classList.remove('hidden');
+                // 触发动画
+                el.style.animation = 'none';
+                el.offsetHeight; // 触发重排
+                el.style.animation = 'fadeIn 0.5s ease-in-out';
+            });
+            
+            document.querySelectorAll('.license-title-zh, .license-subtitle-zh, .license-content-zh, .license-repo-zh').forEach(el => {
+                el.classList.add('hidden');
+            });
+        }
+        
+        function switchToChinese() {
+            // 更新按钮状态
+            zhBtn.classList.add('bg-primary', 'text-white');
+            zhBtn.classList.remove('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            enBtn.classList.add('bg-gray-200', 'text-gray-700', 'hover:bg-gray-300');
+            enBtn.classList.remove('bg-primary', 'text-white');
+            
+            // 显示中文内容，隐藏英文内容
+            document.querySelectorAll('.license-title-zh, .license-subtitle-zh, .license-content-zh, .license-repo-zh').forEach(el => {
+                el.classList.remove('hidden');
+                // 触发动画
+                el.style.animation = 'none';
+                el.offsetHeight; // 触发重排
+                el.style.animation = 'fadeIn 0.5s ease-in-out';
+            });
+            
+            document.querySelectorAll('.license-title-en, .license-subtitle-en, .license-content-en, .license-repo-en').forEach(el => {
+                el.classList.add('hidden');
+            });
+        }
+        
+        enBtn.addEventListener('click', switchToEnglish);
+        zhBtn.addEventListener('click', switchToChinese);
+        
+        // 初始设置为英文
+        switchToEnglish();
+    </script>
+</body>
+</html>
+    

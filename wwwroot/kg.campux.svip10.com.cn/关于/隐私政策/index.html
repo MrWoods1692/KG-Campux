@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../../js/tailwind.min.js"></script>
+    <!-- 本地Tailwind CSS -->
+    <link href="../../css/tailwind.min.css" rel="stylesheet">
+    <!-- 本地Font Awesome -->
+    <link href="../../css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        neutral: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .section-fade {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            }
+            .section-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+    <!-- Header with navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors duration-300">
+                <i class="fa fa-arrow-left text-lg"></i>
+                <span class="font-medium">Back</span>
+                <span class="hidden sm:inline">返回</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <button id="langToggle" class="flex items-center space-x-1 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 rounded-md transition-all duration-300">
+                    <span id="currentLang">English</span>
+                    <i class="fa fa-globe"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Policy header -->
+        <div class="text-center mb-12 section-fade">
+            <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4 english">KG-Campux Privacy Policy</h1>
+            <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4 chinese hidden">KG-Campux 隐私政策</h1>
+            
+            <p class="text-gray-600 text-lg english">Effective Date: October 4, 2025</p>
+            <p class="text-gray-600 text-lg chinese hidden">生效日期：2025 年 10 月 4 日</p>
+        </div>
+
+        <!-- Welcome section -->
+        <section class="mb-10 section-fade">
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                Welcome to KG-Campux (hereinafter referred to as "the Service" or "Campus Wall"). We understand the importance of your personal information and are committed to protecting your personal information and privacy in accordance with the Personal Information Protection Law of the People's Republic of China and other relevant laws and regulations.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                欢迎您使用 KG-Campux（以下简称“本服务”或“校园墙”）。我们深知个人信息对您的重要性，并承诺按照《中华人民共和国个人信息保护法》等法律法规的要求，尽全力保护您的个人信息与隐私安全。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                This policy aims to inform you about:
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                本政策旨在向您说明：
+            </p>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-4 english space-y-1">
+                <li>What information we collect;</li>
+                <li>How we use, store and protect this information;</li>
+                <li>How you can manage your information;</li>
+                <li>Your rights and remedies;</li>
+                <li>Limitation of liability and final interpretation.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-4 chinese hidden space-y-1">
+                <li>我们收集哪些信息；</li>
+                <li>我们如何使用、存储与保护这些信息；</li>
+                <li>您如何管理自己的信息；</li>
+                <li>您的权利及救济渠道；</li>
+                <li>责任限制与最终解释权。</li>
+            </ul>
+
+            <p class="text-gray-700 leading-relaxed english">
+                Please read and fully understand all terms of this policy before registering or using the Service. Once you check "I have read and agree to the Privacy Policy" or continue to use the Service, it means that you have read, understood and accepted all contents of this policy. If you do not agree to any terms, please stop using and cancel your account immediately.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                请您在注册或使用本服务前，仔细阅读并充分理解本政策全部条款。一旦您勾选“已阅读并同意《隐私政策》”或继续使用本服务，即视为您已阅读、理解并接受本政策的全部内容。如您不同意任何条款，请立即停止使用并注销账号。
+            </p>
+        </section>
+
+        <!-- Information we collect -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">1. Information We Collect</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">一、我们收集的信息</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">1.1 Account Registration and Login</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">1.1 账号注册与登录</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Email address: Only used for identity verification, sending verification codes, notification of review results and necessary system notifications.</li>
+                <li>Login password: Set by you and stored in encrypted form, which we cannot recover.</li>
+                <li>Username: Used to display your identity within the Service (may be duplicated).</li>
+                <li>Avatar: Voluntarily uploaded by you for display within the Service.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>邮箱地址：仅用于身份识别、发送验证验证码、审核结果通知及必要的系统通知。</li>
+                <li>登录密码：由您自行设定并加密存储，我们无法还原。</li>
+                <li>用户名：用于在本服务内展示您的身份（可重复）。</li>
+                <li>头像：由您自愿上传，用于在本服务内展示。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">1.2 Submissions</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">1.2 投稿</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>Submission content (text, pictures, attachments, etc.): You can choose whether to publish anonymously; if you choose to be anonymous, your username and avatar will not be visible to other users.</li>
+                <li>Device and log information: To ensure service security and compliance, we may collect log information such as device type, IP address, operation time, submission ID, etc., for review, anomaly detection and security incident tracing.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>投稿内容（文字、图片、附件等）：您可以自主选择是否以“匿名”方式发布；若选择匿名，您的用户名与头像不会对其他用户可见。</li>
+                <li>设备与日志信息：为保障服务安全与合规，我们可能会收集设备类型、IP 地址、操作时间、投稿 ID 等日志信息，用于审核、异常检测与安全事件追溯。</li>
+            </ul>
+        </section>
+
+        <!-- How we use information -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">2. How We Use Information</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">二、我们如何使用信息</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.1 Purpose of Use</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.1 使用目的</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Complete registration, login and identity verification;</li>
+                <li>Send you notification of review status, system announcements or security reminders;</li>
+                <li>Prevent, detect and investigate fraud, infringement, endangerment of security or other acts that violate laws and regulations, this policy or Campus Wall rules;</li>
+                <li>Improve product experience, conduct statistical analysis and review model training (all de-identified or anonymized, unable to identify you personally);</li>
+                <li>Other purposes as required by laws and regulations.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>完成注册、登录、身份验证；</li>
+                <li>向您发送审核状态通知、系统公告或安全提醒；</li>
+                <li>预防、发现、调查欺诈、侵权、危害安全或其他违反法律法规、本政策及校园墙规则的行为；</li>
+                <li>改进产品体验、进行统计分析与审核模型训练（均去标识化或匿名化，无法识别到您个人）；</li>
+                <li>法律法规规定的其他用途。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.2 Rules of Use</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.2 使用规则</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>We only use your information within the scope of the purposes stated in this policy, unless we obtain your prior consent or have other legal basis.</li>
+                <li>Email addresses are only used as senders and will not be disclosed or provided to any third party.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>我们仅在本政策所述目的范围内使用您的信息，除非事先另行征得您的同意或具备其他合法依据。</li>
+                <li>邮箱地址仅作为发件人使用，不会向任何第三方披露或提供。</li>
+            </ul>
+        </section>
+
+        <!-- How we store and protect information -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">3. How We Store and Protect Information</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">三、我们如何存储与保护信息</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">3.1 Storage Location</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">3.1 存储位置</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                Your personal information will be stored in Hong Kong.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您的个人信息将存储在香港。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">3.2 Storage Period</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">3.2 存储期限</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Account information: Will be deleted after you cancel your account or have not logged in for many consecutive years.</li>
+                <li>Submission content: Whether anonymous or not, will be retained for a long time if not deleted; if deleted, we will complete the deletion within the same day.</li>
+                <li>Log information: Retention period does not exceed 12 months, unless otherwise required by laws and regulations.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>账号信息：在您注销账号或连续多年未登录后，我们将删除处理。</li>
+                <li>投稿内容：无论匿名与否，如未删除将长期留存；若被删除，我们将在当日内完成删除。</li>
+                <li>日志信息：保存期限不超过 12 个月，法律法规另有要求的除外。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">3.3 Security Measures</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">3.3 安全措施</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>Adopt HTTPS full-link encrypted transmission;</li>
+                <li>Passwords are stored using salted one-way hash, which no one (including us) can recover;</li>
+                <li>Minimum privilege and hierarchical approval system, only authorized necessary personnel can access;</li>
+                <li>Regular penetration testing, vulnerability scanning and data backup;</li>
+                <li>Establish an emergency response mechanism. In case of personal information leakage, damage or loss, we will immediately启动 the emergency plan and inform you within the shortest time required by laws and regulations.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>采用 HTTPS 全链路加密传输；</li>
+                <li>密码采用加盐单向哈希存储，任何人（包括我们）均无法还原；</li>
+                <li>最小权限与分级审批制度，仅授权必要人员访问；</li>
+                <li>定期进行渗透测试、漏洞扫描与数据备份；</li>
+                <li>建立应急响应机制，在发生个人信息泄露、损毁、丢失时，立即启动应急预案，并在法律法规要求的最短时间内向您告知。</li>
+            </ul>
+        </section>
+
+        <!-- Your rights -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">4. Your Rights</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">四、您的权利</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.1 Access and Correction</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.1 访问与更正</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                You can view or modify your username and avatar at any time in the "Personal Center". For some reasons, the email cannot be modified temporarily.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您可在“个人中心”随时查看或修改用户名、头像，出于某种原因，邮箱暂不可修改。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.2 Deletion</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.2 删除</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>You can delete a single submission at any time;</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>您可随时删除单篇投稿；</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.3 Withdrawal of Consent</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.3 撤回同意</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                For personal information processed based on consent, you have the right to withdraw your consent at any time, but the processing activities based on consent before withdrawal will not be affected.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                对于基于同意处理的个人信息，您有权随时撤回同意，但撤回前基于同意已进行的处理活动不受影响。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.4 Complaints and Reports</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.4 投诉与举报</h3>
+
+            <p class="text-gray-700 leading-relaxed english">
+                If you find that your personal information has been misused or others have violated regulations, you can send an email to 1692138502@qq.com to complain or report, and we will reply within 10 working days.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                如您发现您的个人信息被滥用或其他人存在违规行为，可发送邮件至 1692138502@qq.com 进行投诉、举报，我们将在 10 个非工作日内予以答复。
+            </p>
+        </section>
+
+        <!-- Protection of minors -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">5. Protection of Minors</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">五、未成年人保护</h2>
+
+            <p class="text-gray-700 leading-relaxed english">
+                This service is mainly for teachers and students. If you are a minor under 18 years old, please read this policy with the accompaniment of a guardian and use it with the guardian's consent. In accordance with legal requirements, we will obtain explicit consent from their guardians when collecting, using and sharing minors' personal information.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                本服务主要面向师生。若您为未满 18 周岁的未成年人，请在监护人陪同下阅读本政策，并在监护人同意的前提下使用。我们将按照法律法规要求，在收集、使用、共享未成年人个人信息时征得其监护人的明示同意。
+            </p>
+        </section>
+
+        <!-- No sharing or transfer of data -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">6. No Sharing or Transfer of Data</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">六、数据不共享、不转让</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">6.1 We promise:</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">6.1 我们承诺：</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Will not sell, rent or provide any of your personal information to any third party in any form;</li>
+                <li>Except in the following circumstances:
+                    <ul class="list-circle pl-6 mt-1 space-y-1">
+                        <li>Obtain your explicit consent in advance;</li>
+                        <li>According to the mandatory requirements of laws and regulations, administrative or judicial organs;</li>
+                        <li>Necessary for performing the contract signed with you;</li>
+                        <li>In case of personal information transfer involving merger, division, dissolution, asset transfer, etc., we will inform you of the relevant situation and continue to comply with the requirements of laws and regulations and this policy, otherwise we will re-obtain your consent.</li>
+                    </ul>
+                </li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>不会将您的任何个人信息出售、出租或以其他形式提供给任何第三方；</li>
+                <li>以下情形除外：
+                    <ul class="list-circle pl-6 mt-1 space-y-1">
+                        <li>事先获得您的明确同意；</li>
+                        <li>根据法律法规、行政或司法机关的强制要求；</li>
+                        <li>为履行与您签订的合同所必需；</li>
+                        <li>在合并、分立、解散、资产转让等涉及个人信息转让时，我们会告知您相关情况，并继续遵守法律法规及本政策的要求，否则将重新征得您的同意。</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Submission review and deletion -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">7. Submission Review and Deletion</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">七、稿件审核与删除</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">7.1 Review</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">7.1 审核</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>We adopt a "review before publication" mechanism, and the review result will be notified to you by email.</li>
+                <li>See the User Agreement for review standards.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>我们采用“先审后发”机制，审核结果将通过邮件通知您。</li>
+                <li>审核标准参见《用户协议》。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">7.2 Deletion</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">7.2 删除</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>You can take the initiative to delete your own submissions at any time;</li>
+                <li>If a submission is complained about or found to violate laws and regulations, school rules or this policy after review, we have the right to delete or block it without prior notice, and restrict or ban the account according to the circumstances;</li>
+                <li>Deleted submissions will be physically deleted within the same day and cannot be recovered after deletion.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>您可随时主动删除自己的稿件；</li>
+                <li>如稿件被投诉或经审核发现违反法律法规、校纪校规或本政策，我们有权不经事先通知直接删除或屏蔽，并视情节对账号采取限制或封禁措施；</li>
+                <li>被删除的稿件将在当日内完成物理删除，删除后无法恢复。</li>
+            </ul>
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">8. Disclaimer</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">八、免责条款</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">8.1 We are not responsible for the leakage, loss, tampering or infringement of personal information caused by the following circumstances:</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">8.1 下列情形导致的个人信息泄露、丢失、被篡改或侵权，我们不承担责任：</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>You take the initiative to inform others of your account, password, verification code or share your account with others;</li>
+                <li>Damages caused by force majeure (including but not limited to natural disasters, wars, government actions, hacker attacks, network congestion, system failures, power outages, etc.);</li>
+                <li>Accidents that cannot be avoided even though we have taken reasonable technical and management measures in accordance with industry standards;</li>
+                <li>Third-party links or content: This service may contain links to other websites or services, whose privacy policies and practices are unrelated to us. Please read the third party's privacy policy carefully before providing personal information.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>您主动将账号、密码、验证码告知他人或与他人共享账号；</li>
+                <li>因不可抗力（包括但不限于自然灾害、战争、政府行为、黑客攻击、网络拥堵、系统故障、电力中断等）造成的损害；</li>
+                <li>我们已按行业标准采取合理技术与管理措施，仍无法避免的意外事件；</li>
+                <li>第三方链接或内容：本服务可能包含指向其他网站或服务的链接，其隐私政策与操作实践与我们无关，请您在提供个人信息前仔细阅读第三方的隐私政策。</li>
+            </ul>
+        </section>
+
+        <!-- Policy updates -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">9. Policy Updates</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">九、政策更新</h2>
+
+            <p class="text-gray-700 leading-relaxed english">
+                We may update this policy from time to time. The revised policy will take effect on the date of publication and replace the original policy. We will announce the update in a prominent position. If the update involves major changes to rights and interests (such as changes in processing purposes, processing methods, or sharing objects), we will obtain your explicit consent again. If you continue to use the Service, it means that you agree to the updated policy.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                我们可能不定期更新本政策，变更后的政策将于公布之日起生效并替代原政策。我们将在显著位置发布公告，若更新涉及重大权益变更（如处理目的、处理方式、共享对象变更），将再次征得您的明示同意。如您继续使用本服务，即视为同意更新后的政策。
+            </p>
+        </section>
+
+        <!-- Contact us and dispute resolution -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">10. Contact Us and Dispute Resolution</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十、联系我们与争议解决</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">10.1 If you have any questions, opinions or complaints about this policy, please contact us through the following methods:</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">10.1 如您对本政策有任何疑问、意见或投诉，请通过以下方式联系我们：</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Email: 1692138502@qq.com</li>
+                <li>Address: Jianggan Road Campus, Guilin Kuiguang School</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>邮箱：1692138502@qq.com</li>
+                <li>地址：桂林市奎光学校建干路校区</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">10.2 Dispute Resolution</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">10.2 争议解决</h3>
+
+            <p class="text-gray-700 leading-relaxed english">
+                The interpretation and dispute resolution of this policy shall be governed by the laws of the Mainland of the People's Republic of China. If any dispute arises between you and us, we shall first negotiate amicably; if the negotiation fails, you agree to submit the dispute to the people's court with jurisdiction in our location for litigation.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                本政策的解释与争议解决适用中华人民共和国大陆地区法律。若您与我们之间发生任何争议，首先应友好协商；协商不成的，您同意将争议提交至我们所在地有管辖权的人民法院诉讼解决。
+            </p>
+        </section>
+
+        <!-- Final interpretation right -->
+        <section class="mb-16 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">11. Final Interpretation Right</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十一、最终解释权</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-6 english">
+                The final interpretation right of this privacy policy belongs to the KG-Campux operation team.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-6 chinese hidden">
+                本隐私政策的最终解释权归 KG-Campux 运营团队所有。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed italic english">—— KG-Campux Operation Team<br>October 4, 2025</p>
+            <p class="text-gray-700 leading-relaxed italic chinese hidden">—— KG-Campux 运营团队<br>2025 年 10 月 4 日</p>
+        </section>
+    </main>
+
+    <script>
+        // Language toggle functionality
+        const langToggle = document.getElementById('langToggle');
+        const currentLang = document.getElementById('currentLang');
+        const englishElements = document.querySelectorAll('.english');
+        const chineseElements = document.querySelectorAll('.chinese');
+        let isEnglish = true;
+
+        langToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            
+            if (isEnglish) {
+                currentLang.textContent = 'English';
+                englishElements.forEach(el => el.classList.remove('hidden'));
+                chineseElements.forEach(el => el.classList.add('hidden'));
+            } else {
+                currentLang.textContent = '中文';
+                englishElements.forEach(el => el.classList.add('hidden'));
+                chineseElements.forEach(el => el.classList.remove('hidden'));
+            }
+            
+            // Add animation for language change
+            document.querySelector('main').classList.add('opacity-0');
+            setTimeout(() => {
+                document.querySelector('main').classList.remove('opacity-0');
+            }, 200);
+        });
+
+        // Intersection Observer for fade-in sections
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections with class 'section-fade'
+        document.querySelectorAll('.section-fade').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-4', 'shadow-sm');
+            } else {
+                header.classList.add('py-4', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+    </script>
+</body>
+</html>

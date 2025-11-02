@@ -1,0 +1,14 @@
+[Unit]
+Description=Server Admin Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/www/wwwroot/kg.campux.svip10.com.cn/admin
+ExecStart=/www/wwwroot/kg.campux.svip10.com.cn/admin/server-admin
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

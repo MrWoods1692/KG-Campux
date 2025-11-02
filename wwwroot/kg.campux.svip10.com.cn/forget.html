@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="./js/tailwind.min.js"></script>
+<!-- 本地Tailwind CSS -->
+<link href="./css/tailwind.min.css" rel="stylesheet">
+<!-- 本地Font Awesome -->
+<link href="./css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色和字体 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#6B7280',
+                        neutral: '#F3F4F6',
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            }
+            .bg-gradient-custom {
+                background: linear-gradient(135deg, #f5f7fa 0%, #eef1f5 100%);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+            .btn-pulse {
+                position: relative;
+                overflow: hidden;
+            }
+            .btn-pulse::after {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 300%;
+                height: 300%;
+                background: rgba(255, 255, 255, 0.1);
+                transform: translate(-50%, -50%) rotate(45deg);
+                transition: all 0.75s ease;
+            }
+            .btn-pulse:hover::after {
+                width: 0;
+                height: 0;
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-gradient-custom min-h-screen flex flex-col">
+    <!-- 背景装饰元素 -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-primary/5 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- 顶部导航栏 -->
+    <header class="bg-white/80 backdrop-blur-md shadow-sm z-10">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- 左上角返回链接 -->
+            <a href="index.php" class="flex items-center text-primary hover:text-primary/80 transition-colors duration-300 group">
+                <i class="fa fa-arrow-left mr-2 group-hover:translate-x-[-2px] transition-transform"></i>
+                <span>返回首页</span>
+            </a>
+            
+            <!-- 页面标题 -->
+            <h1 class="text-xl font-semibold text-gray-800 hidden md:block">忘记密码</h1>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="container mx-auto px-4 py-12 max-w-3xl flex-grow z-10 relative">
+        <div class="bg-white rounded-2xl shadow-md p-8 card-hover">
+            <!-- 头部图标和标题 -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 text-primary mb-4 relative">
+                    <i class="fa fa-lock text-2xl"></i>
+                    <div class="absolute inset-0 rounded-full border-2 border-primary/20 animate-ping opacity-75"></div>
+                </div>
+                <h2 class="text-[clamp(1.5rem,3vw,2.25rem)] font-bold text-gray-800 mb-2">忘记密码</h2>
+                <p class="text-secondary max-w-md mx-auto">无需担心，您可以通过验证码登录并重置密码</p>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- 信息卡片 -->
+                <div class="bg-neutral rounded-xl p-6 border-l-4 border-primary relative overflow-hidden">
+                    <!-- 装饰元素 -->
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+                    
+                    <h3 class="font-semibold text-gray-800 mb-3 flex items-center relative z-10">
+                        <i class="fa fa-info-circle text-primary mr-2"></i>
+                        忘记密码处理方式
+                    </h3>
+                    <p class="text-gray-700 mb-4 relative z-10">如果您忘记了账号密码，可以使用验证码登录功能：</p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2 relative z-10">
+                        <li class="transition-all hover:translate-x-1 duration-200">返回登录页面，点击"验证码登录"选项</li>
+                        <li class="transition-all hover:translate-x-1 duration-200">输入您的邮箱获取验证码</li>
+                    </ul>
+                </div>
+                
+                <!-- 主要操作按钮 -->
+                <div class="text-center">
+                    <a href="index.php" class="inline-block bg-primary hover:bg-primary/90 text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:-translate-y-1 shadow-md hover:shadow-lg btn-pulse">
+                        <i class="fa fa-mobile-phone mr-2 text-lg"></i>
+                        前往验证码登录
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 帮助信息 -->
+        <div class="mt-8 text-center text-secondary text-sm bg-white/50 backdrop-blur-sm p-4 rounded-lg">
+            <p>如有其他问题，请联系管理员：
+                <a href="mailto:1692138502@qq.com" class="text-primary hover:underline inline-flex items-center transition-all duration-300 hover:text-primary/80">
+                    1692138502@qq.com
+                    <i class="fa fa-envelope-o ml-1"></i>
+                </a>
+            </p>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-white/80 backdrop-blur-md border-t mt-12 py-6 z-10">
+        <div class="container mx-auto px-4 text-center text-secondary text-sm">
+            <p>&copy; 2025 KG-Campux</p>
+        </div>
+    </footer>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 页面加载动画
+        document.addEventListener('DOMContentLoaded', () => {
+            const mainContent = document.querySelector('main > div');
+            mainContent.classList.add('opacity-0', 'translate-y-6');
+            
+            setTimeout(() => {
+                mainContent.classList.add('transition-all', 'duration-700', 'ease-out');
+                mainContent.classList.remove('opacity-0', 'translate-y-6');
+            }, 150);
+
+            // 为所有链接添加点击波纹效果
+            document.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // 仅在不是外部链接时添加效果
+                    if (!this.target || this.target === '_self') {
+                        e.preventDefault();
+                        const href = this.href;
+                        
+                        // 添加离开页面动画
+                        document.body.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                        
+                        setTimeout(() => {
+                            window.location.href = href;
+                        }, 250);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

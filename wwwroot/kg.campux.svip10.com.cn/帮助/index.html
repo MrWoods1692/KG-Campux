@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 本地Tailwind CSS -->
+    <link href="../css/tailwind.min.css" rel="stylesheet">
+    <!-- 本地Font Awesome -->
+    <link href="../css/font-awesome.min.css" rel="stylesheet">
+        <script src="../js/tailwind.min.js"></script>
+     <!-- 配置Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+            secondary: '#06B6D4',
+            success: '#10B981',
+            warning: '#F59E0B',
+            danger: '#EF4444',
+            neutral: '#F8FAFC',
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-balance {
+        text-wrap: balance;
+      }
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
+      }
+      .faq-answer.active {
+        max-height: 1000px;
+        opacity: 1;
+        transition: max-height 0.6s ease-in, opacity 0.6s ease-in;
+      }
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.1);
+      }
+      .section-fade {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+      .section-fade.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-indicator {
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        height: 2px;
+        width: 0;
+        background-color: theme('colors.primary');
+        transition: width 0.3s ease, left 0.3s ease;
+      }
+    }
+  </style>
+</head>
+<body class="font-inter bg-gray-50 text-gray-800">
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 bg-white/95 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="../关于/" class="flex items-center space-x-2 group">
+            <div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center group-hover:bg-primary/90 transition-colors">
+              <i class="fa fa-arrow-left text-xl"></i>
+            </div>
+            <span class="text-xl font-bold text-primary">返回</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要内容区域 -->
+  <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- 页面标题 -->
+    <div class="text-center mb-16 section-fade">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-6">
+        <i class="fa fa-question-circle text-primary text-2xl"></i>
+      </div>
+      <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">帮助中心</h1>
+      <p class="text-gray-600 max-w-2xl mx-auto text-lg">找到您需要的答案，解决使用中遇到的问题</p>
+      
+      <!-- 搜索框 -->
+      <div class="relative max-w-2xl mx-auto mt-10 group">
+        <input 
+          type="text" 
+          id="search-help"
+          placeholder="搜索问题或关键词..." 
+          class="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 shadow-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+        >
+        <i class="fa fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-primary transition-colors"></i>
+      </div>
+    </div>
+
+    <!-- 快速导航 -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16 section-fade">
+      <a href="#faq" class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all">
+        <div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+          <i class="fa fa-comments text-primary text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-1 text-center">常见问题</h3>
+        <p class="text-gray-600 text-center">浏览常见问题及解答</p>
+        <i class="fa fa-arrow-down text-gray-400 mt-4 transition-transform group-hover:translate-y-1"></i>
+      </a>
+      
+      <a href="#audit-standards" class="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm hover:shadow-md transition-all">
+        <div class="w-14 h-14 rounded-full bg-success/10 flex items-center justify-center mb-4">
+          <i class="fa fa-shield text-success text-xl"></i>
+        </div>
+        <h3 class="text-lg font-semibold mb-1 text-center">内容审核标准</h3>
+        <p class="text-gray-600 text-center">了解内容发布规范</p>
+        <i class="fa fa-arrow-down text-gray-400 mt-4 transition-transform group-hover:translate-y-1"></i>
+      </a>
+    </div>
+
+    <!-- FAQ部分 -->
+    <section id="faq" class="max-w-3xl mx-auto mb-24 section-fade">
+      <div class="flex items-center mb-10">
+        <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+          <i class="fa fa-comments text-primary"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold">常见问题</h2>
+      </div>
+      
+      <!-- 分类标签 -->
+      <div class="flex flex-wrap gap-2 mb-10" id="faq-categories">
+        <button class="category-btn px-4 py-2 rounded-full bg-primary text-white text-sm transition-all">全部问题</button>
+        <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all text-sm">账号相关</button>
+        <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all text-sm">发布内容</button>
+        <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all text-sm">隐私设置</button>
+        <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all text-sm">社区规范</button>
+        <button class="category-btn px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all text-sm">举报申诉</button>
+      </div>
+      
+      <!-- FAQ列表 -->
+      <div class="space-y-4">
+        <!-- 账号相关 -->
+        <div class="faq-group" data-category="账号相关">
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何注册校园墙账号？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>注册校园墙账号非常简单，进入时点击"注册"按钮，使用你的邮箱（如xxxxxx@qq.com）进行注册，按照提示完成验证即可。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>忘记密码了怎么办？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>密码忘记不可修改，只能通过邮箱+验证码登录了。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何更换绑定的邮箱？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>出于某种原因，邮箱不支持修改。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>账号被管理员注销了怎么办？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>如果你的账号被管理员注销，系统会通过邮件通知你具体原因。若对封禁有异议，可以通过邮件管理员进行申诉。注：账号注销后一天后，所有评论、稿件、点赞全部删除。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 发布内容 -->
+        <div class="faq-group" data-category="发布内容">
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何发布帖子或求助信息？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>登录后，点击页面顶部的"投稿"按钮，选择发布分类，填写标题和内容，可根据需要添加图片或附件，选择适当的分类标签，最后点击"投稿"即可。发布的内容需要经过系统审核，通常在5分钟内完成审核。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>发布的内容可以修改或删除吗？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>是的，你可以删除自己发布的内容。找到你发布的帖子，点击下方的"删除我的稿件"按钮，但是不可修改。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>为什么我的帖子审核不通过？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>帖子审核不通过通常是因为违反了社区规范或内容审核标准。系统会通过消息通知你。你可以根据提示修改内容后重新提交，或参考"内容审核标准"了解更多详情。注：审核不通过不可申诉。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何提高帖子的曝光率？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>提高帖子曝光率的方法包括：发布高质量、有价值的内容；选择合适的分类和标签；与评论者积极互动；在合适的时间段发布。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 隐私设置 -->
+        <div class="faq-group" data-category="隐私设置">
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何屏蔽不想看到的内容或用户？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>暂不支持此功能。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何隐藏我的个人信息？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>投稿时选择“匿名投稿”即可。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 社区规范 -->
+        <div class="faq-group" data-category="社区规范">
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>校园墙禁止发布哪些内容？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>校园墙禁止发布以下内容：<br>
+              1. 违反国家法律法规的内容<br>
+              2. 涉及政治敏感、色情、暴力、恐怖的内容<br>
+              3. 人身攻击、诽谤、歧视性言论<br>
+              4. 恶意营销、刷屏广告（特定广告区除外）<br>
+              5. 辱骂本校的内容<br>
+              6. 重复发布的内容<br>
+              违反社区规范可能导致内容被删除、账号注销。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>如何举报违规内容？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>发现违规内容时，给管理员发邮件即可，需要附上稿件编号、举报缘由以及举报材料。</p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 举报申诉 -->
+        <div class="faq-group" data-category="举报申诉">
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>我的内容被删除了，如何申诉？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>如果你的内容被删除，系统会发送通知。不可申诉。</p>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-sm overflow-hidden mt-4">
+            <button class="faq-question w-full flex justify-between items-center p-5 text-left font-medium hover:bg-gray-50 transition-colors">
+              <span>举报后多久会有处理结果？</span>
+              <i class="fa fa-chevron-down text-gray-400 transition-transform duration-300"></i>
+            </button>
+            <div class="faq-answer px-5 pb-5 text-gray-600">
+              <p>一般情况下，举报会在336小时内得到处理。对于紧急情况（如涉及人身安全、严重违法内容），管理员会优先处理，通常在72小时内给予回应。处理完成后，系统会通过消息通知你处理结果。如果你对处理结果不满意，可以再次提交反馈说明情况。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 审核标准部分 -->
+    <section id="audit-standards" class="max-w-3xl mx-auto mb-24 section-fade">
+      <div class="flex items-center mb-10">
+        <div class="w-10 h-10 rounded-full bg-success/10 flex items-center justify-center mr-4">
+          <i class="fa fa-shield text-success"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold">内容审核标准</h2>
+      </div>
+      
+      <div class="space-y-6">
+        <!-- 标准1：不包含违法违规信息 -->
+        <div class="card-hover bg-white rounded-xl shadow-sm p-6 border-l-4 border-danger">
+          <div class="flex items-start mb-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-danger/10 flex items-center justify-center mr-4">
+              <i class="fa fa-ban text-danger text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">1. 内容不包含违法违规信息</h3>
+          </div>
+          <p class="text-gray-600 mb-4 pl-14">指违反国家法律法规、平台服务协议或社会公序良俗的内容。</p>
+          <div class="pl-14">
+            <h4 class="font-semibold text-gray-800 mb-2">具体包括：</h4>
+            <ul class="space-y-2 text-gray-600 list-disc pl-5">
+              <li>政治敏感：涉及国家领导人、政治制度、民族宗教等敏感话题的不当言论</li>
+              <li>违法犯罪教唆：如传授犯罪方法、组织非法活动、煽动暴力抵抗等</li>
+            </ul>
+            <p class="mt-3 text-gray-700"><i class="fa fa-info-circle text-primary mr-1"></i> 允许发布广告、营销信息、二维码、外链等内容</p>
+          </div>
+        </div>
+
+        <!-- 标准2：不包含色情、暴力、血腥等不良内容 -->
+        <div class="card-hover bg-white rounded-xl shadow-sm p-6 border-l-4 border-warning">
+          <div class="flex items-start mb-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-warning/10 flex items-center justify-center mr-4">
+              <i class="fa fa-exclamation-triangle text-warning text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">2. 不包含色情、暴力、血腥等不良内容</h3>
+          </div>
+          <p class="text-gray-600 mb-4 pl-14">指对用户可能造成不良心理影响或不适感的内容。</p>
+          <div class="pl-14">
+            <h4 class="font-semibold text-gray-800 mb-2">具体包括：</h4>
+            <ul class="space-y-2 text-gray-600 list-disc pl-5">
+              <li>色情低俗：包含露骨的性描写、性暗示、性挑逗等，同时禁止低俗广告</li>
+              <li>暴力血腥：包含真实的或写实的暴力行为、血腥场景、自残/自杀方法、虐待等描述</li>
+              <li>恐怖惊悚：包含可能引发用户强烈不适或恐惧的恐怖文字或故事情节</li>
+              <li>赌博：涉及任何形式的赌博活动或引导用户参与赌博</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 标准3：隐私信息保护 -->
+        <div class="card-hover bg-white rounded-xl shadow-sm p-6 border-l-4 border-primary">
+          <div class="flex items-start mb-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-lock text-primary text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">3. 隐私信息保护</h3>
+          </div>
+          <div class="pl-14">
+            <p class="text-gray-600 mb-3">
+              允许公开他人的个人敏感信息，如真实姓名、手机号码、家庭住址（不允许公开至门牌号，仅允许精确到某条路或某家店）、微信号、QQ号、工作单位等，
+            </p>
+            <p class="text-gray-600 font-medium text-danger">
+              但是禁止公开身份证号。
+            </p>
+          </div>
+        </div>
+
+        <!-- 标准4：直接通过内容 -->
+        <div class="card-hover bg-white rounded-xl shadow-sm p-6 border-l-4 border-success">
+          <div class="flex items-start mb-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-success/10 flex items-center justify-center mr-4">
+              <i class="fa fa-check text-success text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">4. 直接通过内容</h3>
+          </div>
+          <div class="pl-14 space-y-3">
+            <div class="flex items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-success/10 flex items-center justify-center mt-0.5 mr-3">
+                <i class="fa fa-plus text-success text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800">积极向上</h4>
+                <p class="text-gray-600 text-sm">分享正能量、励志故事、知识科普、生活感悟等</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-success/10 flex items-center justify-center mt-0.5 mr-3">
+                <i class="fa fa-plus text-success text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800">有益交流</h4>
+                <p class="text-gray-600 text-sm">真诚的求助、有深度的讨论、有价值的经验分享</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-success/10 flex items-center justify-center mt-0.5 mr-3">
+                <i class="fa fa-plus text-success text-xs"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800">创意原创</h4>
+                <p class="text-gray-600 text-sm">有创意的写作、摄影、绘画等原创作品</p>
+              </div>
+            </div>
+            
+            <div class="flex items-start">
+              <div class="flex-shrink-0 w-6 h-6 rounded-full bg-success/10 flex items-center justify-center mt-0.5 mr-3">
+                <i class="fa fa-plus text-success text-xs"></i>
+              </div>
+              <div>
+                <p class="text-gray-600">学校资讯、新闻、社团广告等</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 标准5：八卦 -->
+        <div class="card-hover bg-white rounded-xl shadow-sm p-6 border-l-4 border-secondary">
+          <div class="flex items-start mb-4">
+            <div class="flex-shrink-0 w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center mr-4">
+              <i class="fa fa-comments text-secondary text-xl"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">5. 八卦内容</h3>
+          </div>
+          <div class="pl-14">
+            <p class="text-gray-600">
+              只要不违反上述1、2、3点规定，八卦内容可以通过审核发布。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <script>
+    // 导航下划线动画
+    const navLinks = document.querySelectorAll('nav a');
+    
+    navLinks.forEach(link => {
+      link.addEventListener('mouseenter', () => {
+        const indicator = link.querySelector('.nav-indicator');
+        if (indicator) {
+          indicator.style.width = '100%';
+        }
+      });
+      
+      link.addEventListener('mouseleave', () => {
+        const indicator = link.querySelector('.nav-indicator');
+        if (indicator && !link.classList.contains('text-primary')) {
+          indicator.style.width = '0';
+        }
+      });
+    });
+    
+    // FAQ折叠功能 - 点击才显示
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      // 确保所有答案默认隐藏
+      const answer = question.nextElementSibling;
+      answer.classList.remove('active');
+      
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector('i');
+        
+        // 关闭其他所有答案
+        document.querySelectorAll('.faq-answer').forEach(item => {
+          if (item !== answer) {
+            item.classList.remove('active');
+            item.previousElementSibling.querySelector('i').style.transform = 'rotate(0)';
+          }
+        });
+        
+        // 切换当前答案
+        answer.classList.toggle('active');
+        icon.style.transform = answer.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0)';
+      });
+    });
+    
+    // FAQ分类筛选优化
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const faqGroups = document.querySelectorAll('.faq-group');
+    
+    categoryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // 更新按钮样式
+        categoryButtons.forEach(btn => {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-gray-100', 'text-gray-700');
+        });
+        button.classList.remove('bg-gray-100', 'text-gray-700');
+        button.classList.add('bg-primary', 'text-white');
+        
+        const category = button.textContent.trim();
+        
+        // 显示对应的FAQ组并添加动画
+        faqGroups.forEach(group => {
+          if (category === '全部问题' || group.dataset.category === category) {
+            group.style.display = 'block';
+            group.style.opacity = '0';
+            group.style.transform = 'translateY(10px)';
+            
+            setTimeout(() => {
+              group.style.opacity = '1';
+              group.style.transform = 'translateY(0)';
+              group.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+            }, 50);
+          } else {
+            group.style.display = 'none';
+          }
+        });
+      });
+    });
+    
+    // 搜索功能优化
+    const searchInput = document.getElementById('search-help');
+    
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase().trim();
+      
+      if (searchTerm === '') {
+        // 搜索为空时显示所有内容
+        faqGroups.forEach(group => {
+          group.style.display = 'block';
+        });
+        // 重置分类按钮状态
+        categoryButtons.forEach(btn => {
+          if (btn.textContent.trim() === '全部问题') {
+            btn.classList.remove('bg-gray-100', 'text-gray-700');
+            btn.classList.add('bg-primary', 'text-white');
+          } else {
+            btn.classList.remove('bg-primary', 'text-white');
+            btn.classList.add('bg-gray-100', 'text-gray-700');
+          }
+        });
+        return;
+      }
+      
+      // 搜索时激活"全部问题"分类
+      categoryButtons.forEach(btn => {
+        if (btn.textContent.trim() === '全部问题') {
+          btn.classList.remove('bg-gray-100', 'text-gray-700');
+          btn.classList.add('bg-primary', 'text-white');
+        } else {
+          btn.classList.remove('bg-primary', 'text-white');
+          btn.classList.add('bg-gray-100', 'text-gray-700');
+        }
+      });
+      
+      // 搜索逻辑优化
+      faqGroups.forEach(group => {
+        const questions = group.querySelectorAll('.faq-question span');
+        let hasMatch = false;
+        
+        questions.forEach(question => {
+          const questionText = question.textContent.toLowerCase();
+          const answerText = question.nextElementSibling.textContent.toLowerCase();
+          
+          const item = question.closest('.bg-white');
+          
+          if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+            hasMatch = true;
+            item.style.display = 'block';
+            
+            // 高亮匹配的文本（简单实现）
+            if (questionText.includes(searchTerm)) {
+              question.innerHTML = questionText.replace(
+                new RegExp(searchTerm, 'gi'),
+                match => `<span class="bg-yellow-200">${match}</span>`
+              );
+            } else {
+              question.innerHTML = questionText;
+            }
+          } else {
+            item.style.display = 'none';
+            question.innerHTML = questionText; // 移除高亮
+          }
+        });
+        
+        // 控制分组显示
+        group.style.display = hasMatch ? 'block' : 'none';
+      });
+    });
+    
+    // 滚动动画优化
+    const fadeElements = document.querySelectorAll('.section-fade');
+    
+    const fadeInOnScroll = () => {
+      fadeElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.classList.add('visible');
+        }
+      });
+    };
+    
+    // 初始检查可见元素
+    window.addEventListener('load', fadeInOnScroll);
+    // 滚动时检查可见元素
+    window.addEventListener('scroll', fadeInOnScroll);
+    
+    // 平滑滚动优化
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          // 关闭移动菜单（如果打开）
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+          }
+          
+          // 平滑滚动到目标位置，考虑导航栏高度
+          const navbarHeight = document.querySelector('header').offsetHeight;
+          const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+          
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+    
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('header');
+      if (window.scrollY > 50) {
+        navbar.classList.add('shadow-md');
+        navbar.classList.remove('shadow-sm');
+      } else {
+        navbar.classList.remove('shadow-md');
+        navbar.classList.add('shadow-sm');
+      }
+    });
+  </script>
+
+</body>
+</html>

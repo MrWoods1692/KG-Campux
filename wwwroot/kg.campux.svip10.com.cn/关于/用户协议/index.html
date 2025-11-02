@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="../../js/tailwind.min.js"></script>
+    <!-- 本地Tailwind CSS -->
+    <link href="../../css/tailwind.min.css" rel="stylesheet">
+    <!-- 本地Font Awesome -->
+    <link href="../../css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        neutral: '#F3F4F6',
+                        dark: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-balance {
+                text-wrap: balance;
+            }
+            .section-fade {
+                opacity: 0;
+                transform: translateY(20px);
+                transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+            }
+            .section-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 antialiased">
+    <!-- Header with navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm transition-all duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="../" class="flex items-center space-x-2 text-primary hover:text-secondary transition-colors duration-300">
+                <i class="fa fa-arrow-left text-lg"></i>
+                <span class="font-medium">Back</span>
+                <span class="hidden sm:inline">返回</span>
+            </a>
+            <div class="flex items-center space-x-4">
+                <button id="langToggle" class="flex items-center space-x-1 bg-primary/10 hover:bg-primary/20 text-primary px-3 py-1.5 rounded-md transition-all duration-300">
+                    <span id="currentLang">English</span>
+                    <i class="fa fa-globe"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Agreement header -->
+        <div class="text-center mb-12 section-fade">
+            <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4 english">KG-Campux User Service Agreement</h1>
+            <h1 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4 chinese hidden">KG-Campux 用户服务协议</h1>
+            
+            <p class="text-gray-600 text-lg english">Last Updated: October 4, 2025</p>
+            <p class="text-gray-600 text-lg chinese hidden">最后更新日期：2025 年 10 月 4 日</p>
+        </div>
+
+        <!-- Important notice -->
+        <section class="mb-10 p-6 bg-yellow-50 border-l-4 border-yellow-400 rounded section-fade">
+            <h2 class="text-xl font-bold text-yellow-800 mb-3 english">IMPORTANT NOTICE</h2>
+            <h2 class="text-xl font-bold text-yellow-800 mb-3 chinese hidden">【重要提示】</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                Please read and fully understand all terms of this Agreement, especially the clauses that exempt or limit liability and dispute resolution clauses, before registering, logging in, or using KG-Campux Campus Wall (hereinafter referred to as "the Service"). If you are under 18 years of age, please read this Agreement with a guardian and obtain their consent.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                请您在注册、登录、使用 KG-Campux 校园墙（以下简称“本服务”）之前，仔细阅读并充分理解本协议全部条款，特别是免除或限制责任的条款、争议解决条款。如您未满 18 周岁，请在监护人陪同下阅读并征得监护人同意。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed english">
+                By clicking "Register", "Agree", "Continue" or actually using the Service, you indicate that you have read, understood and accepted all contents of this Agreement and the "KG-Campux Privacy Policy", and have reached a legally binding agreement with the KG-Campux operation team (hereinafter referred to as "we" or "the Platform"). If you do not agree, please stop registering or using immediately.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                当您点击“注册”“同意”“继续”或实际使用本服务，即表示您已阅读、理解并接受本协议及《KG-Campux 隐私政策》的全部内容，并与 KG-Campux 运营团队（以下简称“我们”或“平台”）达成具有法律约束力的协议。如您不同意，请立即停止注册或使用。
+            </p>
+        </section>
+
+        <!-- 1. Definitions -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">1. Definitions</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">一、定义</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-3 english"><strong>1.1 The Service:</strong> Refers to the campus wall platform operated by us, providing information release, sharing and communication for college teachers and students, with the domain name https://campux.svip10.com.cn (including subdomains) and corresponding clients and APIs.</p>
+            <p class="text-gray-700 leading-relaxed mb-3 chinese hidden"><strong>1.1 本服务：</strong>指由我们运营、向高校师生提供的信息发布、分享与交流的校园墙平台，域名为 https://campux.svip10.com.cn（含子域名）及对应的客户端、API。</p>
+
+            <p class="text-gray-700 leading-relaxed mb-3 english"><strong>1.2 User:</strong> Refers to a natural person who registers, logs in or uses the Service through email, hereinafter referred to as "you" or "user".</p>
+            <p class="text-gray-700 leading-relaxed mb-3 chinese hidden"><strong>1.2 用户：</strong>指通过邮箱注册、登录或使用本服务的自然人，以下简称“您”或“用户”。</p>
+
+            <p class="text-gray-700 leading-relaxed mb-3 english"><strong>1.3 Content:</strong> Refers to all information such as text, pictures, audio and video, links, comments, nicknames, avatars published, uploaded or reprinted by users on the Service.</p>
+            <p class="text-gray-700 leading-relaxed mb-3 chinese hidden"><strong>1.3 内容：</strong>指用户在本服务发布、上传、转载的文字、图片、音视频、链接、评论、昵称、头像等全部信息。</p>
+
+            <p class="text-gray-700 leading-relaxed english"><strong>1.4 Anonymous submission:</strong> Refers to a publishing method where users choose to hide their username and avatar when submitting, only displaying the content.</p>
+            <p class="text-gray-700 leading-relaxed chinese hidden"><strong>1.4 匿名投稿：</strong>指用户投稿时选择隐藏用户名与头像，仅展示内容的发布方式。</p>
+        </section>
+
+        <!-- 2. Account registration and management -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">2. Account Registration and Management</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">二、账号注册与管理</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.1 Registration Eligibility</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.1 注册资格</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                You confirm that when you complete registration, you are a natural person with full capacity for civil rights and civil conduct; if you are a student or faculty member of a school, please comply with the relevant regulations of your school.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您确认，在您完成注册时，您是具有完全民事权利能力和民事行为能力的自然人；若您为学校在读学生或教职工，请遵守所在学校相关规定。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.2 Registration Information</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.2 注册资料</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                You shall provide true, accurate, up-to-date and complete email, username, password and avatar. We reserve the right to compulsorily modify or delete violating usernames or avatars.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您应提供真实、准确、最新、完整的邮箱、用户名、密码及头像。我们有权对违规用户名或头像进行强制修改或删除。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.3 Account Security</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.3 账号安全</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>You shall be responsible for the security of your account, password and verification code, and shall not disclose or transfer them.</li>
+                <li>If you discover any unauthorized use or other security vulnerabilities, you shall immediately notify us via email or customer service.</li>
+                <li>We shall not be liable for losses caused by your improper storage or active disclosure.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>您须对账号、密码、验证码的安全负责，不得泄露或转让。</li>
+                <li>如发现任何未经授权的使用或其他安全漏洞，您应立即通过邮箱或客服通知我们。</li>
+                <li>因您保管不当或主动泄露导致的损失，我们不承担责任。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">2.4 Real-name and Authentication</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">2.4 实名与认证</h3>
+
+            <p class="text-gray-700 leading-relaxed english">
+                The Service currently only uses email verification and does not require real-name authentication. If real-name authentication is required in the future due to regulatory requirements or function upgrades, we will implement it after obtaining your explicit consent.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                本服务当前仅使用邮箱验证，暂不强制实名。如未来因监管要求或功能升级需要实名认证，我们将在获得您明示同意后实施。
+            </p>
+        </section>
+
+        <!-- 3. Service content -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">3. Service Content</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">三、服务内容</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">3.1 Basic Functions</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">3.1 基础功能</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Submission: Supports mixed text and images, and anonymity;</li>
+                <li>Review: Review before publication, review results notified by email;</li>
+                <li>Browsing, liking, commenting;</li>
+                <li>Personal center: Manage personal information (email modification not supported temporarily due to certain factors);</li>
+                <li>Notifications: Sending review status, system announcements via email.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>投稿：可图文混排，支持匿名；</li>
+                <li>审核：先审后发，审核结果邮件通知；</li>
+                <li>浏览、点赞、评论；</li>
+                <li>个人中心：管理个人信息（因某种因素暂不支持修改邮箱）；</li>
+                <li>通知：通过邮件发送审核状态等、系统公告。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">3.2 Value-added Services</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">3.2 增值服务</h3>
+
+            <p class="text-gray-700 leading-relaxed english">
+                Paid value-added functions may be launched in the future, and prices and purchase instructions will be displayed separately, and you can choose whether to use them.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                未来可能推出付费增值功能，届时将单独展示价格与购买须知，您可自行选择是否使用。
+            </p>
+        </section>
+
+        <!-- 4. User behavior norms -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">4. User Behavior Norms</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">四、用户行为规范</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.1 Prohibited Behaviors</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.1 禁止行为</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                You shall not use the Service to produce, copy, publish or disseminate information containing the following contents:
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                您不得利用本服务制作、复制、发布、传播含有下列内容的信息：
+            </p>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Opposing the basic principles established by the Constitution;</li>
+                <li>Endangering national security, leaking state secrets, subverting state power, or undermining national unity;</li>
+                <li>Damaging national honor and interests;</li>
+                <li>Inciting ethnic hatred, ethnic discrimination, or undermining national unity;</li>
+                <li>Undermining national religious policies, promoting cults and feudal superstitions;</li>
+                <li>Spreading rumors, disturbing social order, or undermining social stability;</li>
+                <li>Spreading obscenity, pornography, gambling, violence, murder, terror or instigating crimes;</li>
+                <li>Insulting or slandering others, or infringing upon the legitimate rights and interests of others;</li>
+                <li>Containing false, fraudulent, harmful, coercive or otherwise objectionable content;</li>
+                <li>Infringing upon any third party's intellectual property rights, trade secrets or other legal rights;</li>
+                <li>Malicious bulk posting, spamming, flooding, or repeating content;</li>
+                <li>Any unsolicited advertisements, promotions, marketing, or pyramid scheme information;</li>
+                <li>Containing computer viruses, Trojans, worms or other harmful programs;</li>
+                <li>Reverse engineering, reverse assembly, reverse compilation, crawling, hacking, automated script attacks on the Service;</li>
+                <li>Other behaviors prohibited by laws and regulations or reasonably deemed inappropriate by us.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>反对宪法所确定的基本原则的；</li>
+                <li>危害国家安全、泄露国家秘密、颠覆国家政权、破坏国家统一的；</li>
+                <li>损害国家荣誉和利益的；</li>
+                <li>煽动民族仇恨、民族歧视、破坏民族团结的；</li>
+                <li>破坏国家宗教政策、宣扬邪教和封建迷信的；</li>
+                <li>散布谣言、扰乱社会秩序、破坏社会稳定的；</li>
+                <li>散布淫秽、色情、赌博、暴力、凶杀、恐怖或者教唆犯罪的；</li>
+                <li>侮辱或者诽谤他人、侵害他人合法权益的；</li>
+                <li>含有虚假、诈骗、有害、胁迫或其他令人反感的内容；</li>
+                <li>侵犯任何第三方的知识产权、商业秘密等合法权利；</li>
+                <li>恶意批量发布、刷屏、灌水、重复内容；</li>
+                <li>任何未经请求的广告、推广、营销、传销信息；</li>
+                <li>含有计算机病毒、木马、蠕虫或其他有害程序；</li>
+                <li>对本服务进行反向工程、反向汇编、反向编译、爬取、爆破、自动化脚本攻击；</li>
+                <li>其他法律法规禁止或我们合理认定不当的行为。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">4.2 Violation Handling</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">4.2 违规处理</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>If you violate clause 4.1, we reserve the right to delete content, ban comments, block accounts, block devices without prior notice, and report to the school or competent authorities depending on the circumstances;</li>
+                <li>You shall bear full responsibility for any complaints, claims, penalties or losses caused by your violations, and compensate us for all losses suffered thereby (including but not limited to attorney fees, administrative fines, reputation losses).</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>如您违反 4.1 条款，我们有权不经事先通知，直接删除内容、禁言、封禁账号、封禁设备，并视情节向学校或主管部门报告；</li>
+                <li>因您违规导致的任何投诉、索赔、处罚或损失，由您自行承担全部责任并赔偿我们因此遭受的全部损失（包括但不限于律师费、行政罚款、商誉损失）。</li>
+            </ul>
+        </section>
+
+        <!-- 5. Content rights and authorization -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">5. Content Rights and Authorization</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">五、内容权利与授权</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">5.1 Intellectual Property Rights</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">5.1 知识产权</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                The intellectual property rights of the content you publish belong to you or the original right holder. You shall ensure that you have legal rights to the content and do not infringe upon any third party's rights and interests.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您发布的内容，其知识产权归您或原始权利人所有。您应保证对内容享有合法权利，不侵犯任何第三方权益。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">5.2 Scope of Authorization</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">5.2 授权范围</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                You agree that to enable us to normally provide services such as display, storage, backup, we shall have the right to use, copy, modify, adapt, translate, compile, arrange, distribute and display your content on a global, free, non-exclusive, sublicensable (limited to our affiliates or entrusted technical parties) basis, but only for purposes related to the Service.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                您同意，为使我们能正常提供展示、存储、备份等服务，在全球范围内、免费、非独占、可再许可（仅限我们的关联公司或受托技术方）的条件下，有权使用、复制、修改、改编、翻译、汇编、整理、分发、展示您的内容，但仅限于与本服务相关的目的。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">5.3 Attribution and Anonymity</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">5.3 署名与匿名</h3>
+
+            <p class="text-gray-700 leading-relaxed english">
+                If you choose anonymous submission, we will not display your username and avatar when displaying externally, but the backend will still be associated with your account for review, notification, statistics and rights protection.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                若您选择匿名投稿，我们在对外展示时将不显示您的用户名与头像，但后台仍关联您的账号，以便审核、通知、统计与维权。
+            </p>
+        </section>
+
+        <!-- 6. Service changes, interruptions and terminations -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">6. Service Changes, Interruptions and Terminations</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">六、服务变更、中断与终止</h2>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">6.1 Changes</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">6.1 变更</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                We reserve the right to add, reduce, modify or terminate all or part of the functions of the Service at any time according to business development needs, without prior notice and without assuming any liability to you.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                我们有权根据业务发展需要，随时增加、减少、修改或终止本服务的全部或部分功能，无需事先通知，也无需对您承担任何责任。
+            </p>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">6.2 Interruptions</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">6.2 中断</h3>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                We reserve the right to suspend or interrupt the Service without liability in any of the following circumstances:
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                如出现下列任一情形，我们有权暂停或中断本服务，无需承担责任：
+            </p>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 english space-y-2">
+                <li>Server, network, equipment maintenance or upgrade;</li>
+                <li>Force majeure events;</li>
+                <li>Third-party reasons (including but not limited to communication line failures, DNS failures);</li>
+                <li>Requirements from laws and regulations, competent authorities, or judicial organs;</li>
+                <li>Other circumstances that we reasonably judge require suspension or interruption.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-5 chinese hidden space-y-2">
+                <li>服务器、网络、设备维护或升级；</li>
+                <li>不可抗力事件；</li>
+                <li>第三方原因（包括但不限于通信线路故障、DNS 故障）；</li>
+                <li>根据法律法规、主管部门、司法机关的要求；</li>
+                <li>其他经我们合理判断需暂停或中断的情形。</li>
+            </ul>
+
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 english">6.3 Account Cancellation</h3>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3 chinese hidden">6.3 账号注销</h3>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>You may apply to cancel your account by sending an email to the administrator at any time. After cancellation, we will delete your personal information in accordance with the "Privacy Policy";</li>
+                <li>Cancellation means that you automatically waive all rights related to this account, including but not limited to unused value-added services, virtual assets, historical submission data, etc., and it cannot be recovered.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>您可随时向管理员发送邮件申请注销账号，注销后我们将按照《隐私政策》删除您的个人信息；</li>
+                <li>注销即视为您自动放弃与本账号相关的所有权益，包括但不限于未使用的增值服务、虚拟资产、历史投稿数据等，且不可恢复。</li>
+            </ul>
+        </section>
+
+        <!-- 7. Disclaimer -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">7. Disclaimer</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">七、免责声明</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                7.1 The Service is provided on an "as is" and "as available" basis, and we make no express or implied warranties regarding its stability, completeness, timeliness, or security.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                7.1 本服务按“现状”与“可得到”的基础提供，我们不对其稳定性、完整性、及时性、安全性做任何明示或默示担保。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                7.2 User content is published by users themselves, and we are not responsible for its authenticity, legality, accuracy, or completeness, nor do we assume liability for any loss or damage caused by user content.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                7.2 用户内容均由其自行发布，我们不对其真实性、合法性、准确性、完整性负责，亦不对用户内容导致的任何损失或损害承担责任。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                7.3 You understand and agree that we shall not be liable for any loss, damage or liability caused by the following circumstances:
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                7.3 您理解并同意，因以下情形导致的任何损失、损害或责任，我们不承担责任：
+            </p>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed english space-y-2">
+                <li>Any loss caused by your own reasons or third-party reasons;</li>
+                <li>Interruption, delay, data loss or leakage of the Service caused by information network equipment maintenance, hacker attacks, network congestion, system failures, power outages, force majeure, etc;</li>
+                <li>Disputes or damages caused by any third-party links, advertisements or content;</li>
+                <li>Any penalties, claims or losses caused by your violation of this Agreement or laws and regulations.</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed chinese hidden space-y-2">
+                <li>您自身原因或第三方原因导致的任何损失；</li>
+                <li>因信息网络设备维护、黑客攻击、网络拥堵、系统故障、电力中断、不可抗力等原因导致的本服务中断、延迟、数据丢失或泄露；</li>
+                <li>任何第三方链接、广告或内容导致的纠纷、损害；</li>
+                <li>您违反本协议或法律法规导致的任何处罚、索赔或损失。</li>
+            </ul>
+        </section>
+
+        <!-- 8. Scope of liability and compensation -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">8. Scope of Liability and Compensation</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">八、责任范围与赔偿</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                8.1 Regardless of the reason, our total liability to you (except for personal injury caused by intentional or gross negligence) shall be limited to the total amount of fees you actually paid to us for using the Service; if you have not paid any fees, we shall not be liable.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                8.1 无论何种原因导致我们对您承担的全部责任（除因故意或重大过失造成的人身伤害外），以您因使用本服务而实际支付给我们的费用总额为限；若您未支付任何费用，我们不承担责任。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed english">
+                8.2 You agree that if any third party makes a claim, demand or loss due to your actions, you shall be responsible for handling it and bear full legal liability, and ensure that we are exempt from liability; if we bear or advance any amount, you shall fully compensate (including but not limited to litigation/arbitration fees, attorney fees, notarization fees, travel expenses, administrative fines, compensation determined by effective legal documents, etc.).
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                8.2 您同意，如因您的行为导致任何第三方提出索赔、要求或损失，您应负责处理并承担全部法律责任，并保证我们免责；如使我们先行承担或垫付的，您应全额赔偿（包括但不限于诉讼/仲裁费、律师费、公证费、差旅费、行政罚款、生效法律文书确定的赔偿金等）。
+            </p>
+        </section>
+
+        <!-- 9. Intellectual property statement -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">9. Intellectual Property Statement</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">九、知识产权声明</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                9.1 All technologies, programs, interfaces, codes, icons, LOGOs, trademarks, service marks, layout designs, texts, pictures and other intellectual property rights contained in the Service belong to us or relevant right holders, and are protected by the "Copyright Law of the People's Republic of China", "Trademark Law", "Patent Law" and relevant international treaties.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                9.1 本服务所包含的全部技术、程序、界面、代码、图标、LOGO、商标、服务标记、版面设计、文字、图片等知识产权均归我们或相关权利人所有，受《中华人民共和国著作权法》《商标法》《专利法》及相关国际条约保护。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed english">
+                9.2 Without written permission, no individual or entity may copy, reprint, crawl, disseminate, sell, modify, reverse engineer, rent, distribute or otherwise illegally use in any form. Otherwise, we reserve the right to pursue legal liability and claim full damages.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                9.2 未经书面许可，任何个人或主体不得以任何形式复制、转载、抓取、传播、出售、修改、反向工程、出租、发行或以其他方式非法使用。否则，我们有权追究法律责任并索赔全部损失。
+            </p>
+        </section>
+
+        <!-- 10. Modification and notification of agreement -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">10. Modification and Notification of Agreement</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十、协议的修改与通知</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                10.1 We reserve the right to modify this Agreement at any time in accordance with changes in laws and regulations, operational needs or security requirements. The modified Agreement shall take effect upon publication without further notice.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                10.1 我们有权根据法律法规变化、运营需要或安全要求，随时修改本协议，修改后的协议一经公布即生效，恕不另行通知。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed english">
+                10.2 If you continue to use the Service after modification of this Agreement, it shall be deemed that you accept the modified Agreement; if you do not agree, you shall immediately stop using and cancel your account.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                10.2 若您在本协议修改后继续使用本服务，即视为接受修改后的协议；若您不同意，应立即停止使用并注销账号。
+            </p>
+        </section>
+
+        <!-- 11. Legal application and dispute resolution -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">11. Legal Application and Dispute Resolution</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十一、法律适用与争议解决</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-5 english">
+                11.1 The formation, effectiveness, performance, interpretation and dispute resolution of this Agreement shall be governed by the laws of the Mainland of the People's Republic of China (excluding conflict of laws rules).
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-5 chinese hidden">
+                11.1 本协议的订立、生效、履行、解释及争议解决，均适用中华人民共和国大陆地区法律（不含冲突规范）。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed english">
+                11.2 Any dispute arising from or in connection with this Agreement shall first be resolved through friendly negotiation between the parties; if negotiation fails, either party may file a lawsuit with the people's court having jurisdiction in the place where this Agreement is signed. This Agreement is signed in Guilin City, Guangxi Zhuang Autonomous Region.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                11.2 因本协议引起的或与本协议有关的任何争议，双方应首先友好协商解决；协商不成的，任何一方均可向本协议签订地有管辖权的人民法院提起诉讼。本协议签订地为广西壮族自治区桂林市。
+            </p>
+        </section>
+
+        <!-- 12. Severability and completeness -->
+        <section class="mb-10 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">12. Severability and Completeness</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十二、可分性与完整性</h2>
+
+            <p class="text-gray-700 leading-relaxed english">
+                If any clause of this Agreement is deemed invalid or unenforceable, such clause shall be deemed severable to the necessary extent and shall not affect the validity of the remaining clauses. This Agreement, together with the "KG-Campux Privacy Policy" and "Review Standards", constitutes the complete agreement between you and us.
+            </p>
+            <p class="text-gray-700 leading-relaxed chinese hidden">
+                若本协议任何条款被认定无效或不可执行，该条款应在必要范围内被视为可分割，并不影响其余条款的效力。本协议与《KG-Campux 隐私政策》《审核标准》等共同构成您与我们之间的完整协议。
+            </p>
+        </section>
+
+        <!-- 13. Final interpretation right -->
+        <section class="mb-16 section-fade">
+            <h2 class="text-2xl font-bold text-dark mb-4 english">13. Final Interpretation Right</h2>
+            <h2 class="text-2xl font-bold text-dark mb-4 chinese hidden">十三、最终解释权</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-6 english">
+                The final interpretation right of this Agreement and the Service belongs to the KG-Campux operation team.
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-6 chinese hidden">
+                本协议及本服务的最终解释权归 KG-Campux 运营团队所有。
+            </p>
+
+            <p class="text-gray-700 leading-relaxed mb-4 english">
+                If you have any questions, opinions or complaints about this Agreement, please contact us through:
+            </p>
+            <p class="text-gray-700 leading-relaxed mb-4 chinese hidden">
+                如您对本协议有任何疑问、意见或投诉，请通过：
+            </p>
+
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-6 english space-y-1">
+                <li>Email: 1692138502@qq.com</li>
+                <li>Mailing address: Jianggan Campus, Guilin Kuiguang School</li>
+            </ul>
+            <ul class="list-disc pl-6 text-gray-700 leading-relaxed mb-6 chinese hidden space-y-1">
+                <li>邮箱：1692138502@qq.com</li>
+                <li>邮寄：桂林市奎光学校建干校区</li>
+            </ul>
+
+            <p class="text-gray-700 leading-relaxed italic english">Thank you for reading. Wish you a pleasant experience!<br>—— KG-Campux Operation Team<br>October 4, 2025</p>
+            <p class="text-gray-700 leading-relaxed italic chinese hidden">感谢您阅读完毕，祝使用愉快！<br>—— KG-Campux 运营团队<br>2025 年 10 月 4 日</p>
+        </section>
+    </main>
+
+    <script>
+        // Language toggle functionality
+        const langToggle = document.getElementById('langToggle');
+        const currentLang = document.getElementById('currentLang');
+        const englishElements = document.querySelectorAll('.english');
+        const chineseElements = document.querySelectorAll('.chinese');
+        let isEnglish = true;
+
+        langToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            
+            if (isEnglish) {
+                currentLang.textContent = 'English';
+                englishElements.forEach(el => el.classList.remove('hidden'));
+                chineseElements.forEach(el => el.classList.add('hidden'));
+            } else {
+                currentLang.textContent = '中文';
+                englishElements.forEach(el => el.classList.add('hidden'));
+                chineseElements.forEach(el => el.classList.remove('hidden'));
+            }
+            
+            // Add animation for language change
+            document.querySelector('main').classList.add('opacity-0');
+            setTimeout(() => {
+                document.querySelector('main').classList.remove('opacity-0');
+            }, 200);
+        });
+
+        // Intersection Observer for fade-in sections
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections with class 'section-fade'
+        document.querySelectorAll('.section-fade').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('py-2', 'shadow');
+                header.classList.remove('py-4', 'shadow-sm');
+            } else {
+                header.classList.add('py-4', 'shadow-sm');
+                header.classList.remove('py-2', 'shadow');
+            }
+        });
+    </script>
+</body>
+</html>
